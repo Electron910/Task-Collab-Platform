@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment
+.env
+!.env.example
+
+# Build
+frontend/build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Coverage
+coverage/
+
+# Docker
+*.tar
+
+node_modules/
+.env
+!.env.example
+frontend/build/
+coverage/
+*.log
+.DS_Store

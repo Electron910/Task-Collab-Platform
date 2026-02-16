@@ -1,0 +1,242 @@
+.list-column {
+  flex: 0 0 300px;
+  max-height: calc(100vh - 180px);
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #000000;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 48px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.list-title {
+  font-size: 0.813rem;
+  font-weight: 700;
+  color: #000000;
+  flex: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.list-title-input {
+  font-size: 0.813rem;
+  font-weight: 700;
+  border: 2px solid #000000;
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  width: 100%;
+  background: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.list-task-count {
+  font-size: 0.688rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #000000;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-sm);
+}
+
+.list-menu-btn {
+  padding: 4px;
+  background: transparent;
+  border: none;
+  color: #000000;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.list-menu-btn:hover {
+  background: #f0f0f0;
+}
+
+.list-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0px #000000;
+  min-width: 160px;
+  z-index: var(--z-dropdown);
+  overflow: hidden;
+}
+
+.list-dropdown-item {
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.813rem;
+  font-weight: 700;
+  color: #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: background var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.list-dropdown-item:hover {
+  background: #f0f0f0;
+}
+
+.list-dropdown-item.danger {
+  color: #cc0000;
+}
+
+.list-dropdown-item.danger:hover {
+  background: #fff0f0;
+}
+
+.list-tasks {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-sm);
+  min-height: 40px;
+}
+
+.list-tasks-droppable {
+  min-height: 20px;
+}
+
+.list-footer {
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  color: #666666;
+  font-size: 0.813rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.add-task-btn:hover {
+  background: #f0f0f0;
+  color: #000000;
+}
+
+/* Create List */
+.create-list-wrapper {
+  flex: 0 0 300px;
+}
+
+.create-list-btn {
+  width: 100%;
+  padding: var(--space-md);
+  background: #ffffff;
+  border: 2px dashed #000000;
+  border-radius: var(--radius-lg);
+  color: #000000;
+  font-size: 0.813rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.create-list-btn:hover {
+  background: #000000;
+  color: #ffffff;
+  border-style: solid;
+}
+
+.create-list-form {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  border: 2px solid #000000;
+}
+
+.create-list-form input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #000000;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-sm);
+}
+
+.create-list-form input:focus {
+  outline: none;
+  border-color: #000000;
+}
+
+.create-list-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.create-list-submit {
+  padding: 8px 18px;
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all var(--transition-fast);
+}
+
+.create-list-submit:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.create-list-cancel {
+  padding: 8px 18px;
+  background: transparent;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: #666666;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all var(--transition-fast);
+}
+
+.create-list-cancel:hover {
+  border-color: #000000;
+  color: #000000;
+}
