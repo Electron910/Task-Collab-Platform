@@ -4,16 +4,23 @@ const jwt = require('jsonwebtoken');
 let io;
 
 function initializeSocket(server) {
+  const corsOrigin = process.env.CORS_ORIGIN || 'http://localhost:3000';
+  
+  console.log('🔌 Socket.IO CORS origin:', corsOrigin);
+
   io = new Server(server, {
     cors: {
-      origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+      origin: [corsOrigin, 'http://localhost:3000'],
       methods: ['GET', 'POST'],
       credentials: true
     },
     pingTimeout: 60000,
-    pingInterval: 25000
+    pingInterval: 25000,
+    transports: ['websocket', 'polling'],
+    allowEIO3: true
   });
 
+  // Authentication middleware
   io.use((socket, next) => {
     const token = socket.handshake.auth.token;
     if (!token) {
@@ -37,7 +44,6 @@ function initializeSocket(server) {
     socket.on('join:board', (boardId) => {
       socket.join(`board:${boardId}`);
       console.log(`👤 User ${socket.userId} joined board ${boardId}`);
-
       socket.to(`board:${boardId}`).emit('user:joined', {
         userId: socket.userId,
         boardId
@@ -47,7 +53,6 @@ function initializeSocket(server) {
     socket.on('leave:board', (boardId) => {
       socket.leave(`board:${boardId}`);
       console.log(`👤 User ${socket.userId} left board ${boardId}`);
-
       socket.to(`board:${boardId}`).emit('user:left', {
         userId: socket.userId,
         boardId
